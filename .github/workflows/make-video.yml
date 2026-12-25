@@ -1,0 +1,74 @@
+name: Make video
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Story topic"
+        required: true
+        type: string
+      format:
+        description: "Video format"
+        required: true
+        type: choice
+        options:
+          - short
+          - long
+        default: short
+      mock:
+        description: "Mock mode (free test, no API keys needed)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  make-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q tests/
+
+      - name: Make video
+        env:
+          TOPIC: ${{ inputs.topic }}
+          FORMAT: ${{ inputs.format }}
+          MOCK: ${{ inputs.mock }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          args=(--topic "$TOPIC" --format "$FORMAT" --out output)
+          if [ "$MOCK" = "true" ]; then
+            args+=(--mock)
+          fi
+          python -m src.main "${args[@]}"
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-output
+          path: |
+            output/**/video.mp4
+            output/**/script.json
+            output/**/fact_check.md
+            output/**/manifest.json
+          if-no-files-found: error
