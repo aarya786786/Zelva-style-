@@ -2,24 +2,35 @@
   "channel_name": "YOUR_CHANNEL_NAME",
   "language": "en-US",
   "audience": "USA",
-  "visual_style": "2D/3D animated (placeholder, edit me)",
-  "tone": "curious, clear, engaging, respectful of the real people involved",
+  "visual_style": "2D illustrated graphic-novel look with thick dark outlines, flat colours with light paper texture, warm hazy lighting in yellow, orange and pink, original character designs",
+  "tone": "suspenseful, plain English, short sentences, respectful of the real people involved",
   "voice": "en-US-GuyNeural",
-  "image_style_prompt": "stylized animated illustration, cinematic lighting, no text, no logos, no watermarks",
-  "style_guide_status": "TODO: fill after reference analysis",
+  "image_style_prompt": "vertical 9:16 frame, 2D graphic-novel illustration, thick dark outlines, flat colours with subtle grain texture, warm hazy yellow orange and pink light, dramatic composition, no text, no logos, no watermarks",
+  "image_style_suffix": "Consistent original characters, warm hazy palette, thick dark outlines.",
+  "graphic_content": "implied",
+  "style_guide_status": "Filled from a written style brief (2D graphic novel, warm hazy palette, suspenseful plain-English narration). Characters and palette are original. Review a few real outputs and tune.",
   "words_per_second": 2.7,
   "formats": {
-    "short": {"width": 1080, "height": 1920, "max_seconds": 58, "word_target": 150},
-    "long": {"width": 1920, "height": 1080, "max_seconds": 720, "word_target": 1500}
+    "short": {"width": 1080, "height": 1920, "max_seconds": 58, "word_target": 130}
   },
-  "providers": {"llm": "openai", "tts": "edge", "image": "placeholder"},
+  "providers": {
+    "llm": "gemini",
+    "tts": "elevenlabs",
+    "tts_fallback": "edge",
+    "image": "pollinations",
+    "image_fallback": true
+  },
+  "caption": {"color": "#FFD400", "outline": 8, "words_per_chunk": 3},
   "models": {
     "openai": "gpt-4o-mini",
-    "gemini": "gemini-1.5-flash",
+    "gemini": "gemini-2.5-flash",
+    "gemini_image": "gemini-2.5-flash-image",
     "claude": "claude-3-5-haiku-latest",
     "openai_tts": "gpt-4o-mini-tts",
     "openai_tts_voice": "alloy",
+    "openai_image": "gpt-image-1",
+    "elevenlabs_model": "eleven_multilingual_v2",
     "elevenlabs_voice_id": "21m00Tcm4TlvDq8ikWAM",
-    "openai_image": "gpt-image-1"
+    "elevenlabs_voice_settings": {"stability": 0.5, "similarity_boost": 0.75}
   }
 }

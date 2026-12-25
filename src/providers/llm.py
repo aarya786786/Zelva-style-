@@ -58,6 +58,23 @@ class OpenAILLM:
             raise ProviderError("Unexpected OpenAI response shape")
 
 
+def parse_gemini_text(r):
+    """Extract text from a generateContent response, with clear errors for blocked or empty replies."""
+    block = (r.get("promptFeedback") or {}).get("blockReason")
+    if block:
+        raise ProviderError("Gemini blocked the prompt (%s). Rephrase the topic." % block)
+    cands = r.get("candidates") or []
+    if not cands:
+        raise ProviderError("Gemini returned no candidates (empty response)")
+    cand = cands[0]
+    parts = (cand.get("content") or {}).get("parts") or []
+    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
+    if not text:
+        raise ProviderError("Gemini returned no text (finishReason: %s)"
+                            % cand.get("finishReason", "unknown"))
+    return text
+
+
 class GeminiLLM:
     name = "gemini"
 
@@ -72,10 +89,7 @@ class GeminiLLM:
             {"contents": [{"parts": [{"text": prompt}]}],
              "generationConfig": {"responseMimeType": "application/json"}},
         )
-        try:
-            return r["candidates"][0]["content"]["parts"][0]["text"]
-        except (KeyError, IndexError):
-            raise ProviderError("Unexpected Gemini response shape")
+        return parse_gemini_text(r)
 
 
 class ClaudeLLM:
@@ -106,7 +120,7 @@ def get_llm(cfg):
     if name == "openai":
         return OpenAILLM(models.get("openai", "gpt-4o-mini"))
     if name == "gemini":
-        return GeminiLLM(models.get("gemini", "gemini-1.5-flash"))
+        return GeminiLLM(models.get("gemini", "gemini-2.5-flash"))
     if name == "claude":
         return ClaudeLLM(models.get("claude", "claude-3-5-haiku-latest"))
     raise ProviderError("Unknown llm provider '%s'. Use: openai, gemini, claude, mock" % name)

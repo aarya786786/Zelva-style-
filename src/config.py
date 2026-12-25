@@ -12,8 +12,18 @@ DEFAULTS = {
     "language": "en-US",
     "audience": "USA",
     "words_per_second": 2.7,
-    "providers": {"llm": "openai", "tts": "edge", "image": "placeholder"},
-    "models": {},
+    "providers": {"llm": "openai", "tts": "edge", "image": "placeholder",
+                  "image_fallback": True, "tts_fallback": "edge"},
+    "models": {
+        "gemini": "gemini-2.5-flash",
+        "gemini_image": "gemini-2.5-flash-image",
+        "elevenlabs_model": "eleven_multilingual_v2",
+        "elevenlabs_voice_id": "21m00Tcm4TlvDq8ikWAM",
+        "elevenlabs_voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+    },
+    "image_style_suffix": "",
+    "graphic_content": "implied",
+    "caption": {"color": "#FFD400", "outline": 8, "words_per_chunk": 3},
 }
 
 REQUIRED_KEYS = [

@@ -1,1 +1,8 @@
-{style}. Scene: {topic}. Mood: {tone}. No text, no logos, no watermarks.
+{style}
+
+Scene: {topic}
+Mood: {tone}
+
+Hard rule: {graphic_rule} Use silhouettes, shadows, off-screen action and dim lighting instead of gore. Never draw blood or injury close-ups.
+Frame: vertical 9:16. Choose a fitting shot type for this moment (close-up on a face or object, wide establishing shot, or dynamic action shot). Original characters only, consistent look.
+No text, no letters, no logos, no watermarks, no captions.

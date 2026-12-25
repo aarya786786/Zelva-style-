@@ -13,13 +13,12 @@ on:
         type: choice
         options:
           - short
-          - long
         default: short
       mock:
-        description: "Mock mode (free test, no API keys needed)"
+        description: "Mock mode (free test, no API keys needed). Keep true for the first run"
         required: true
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -63,6 +62,7 @@ jobs:
           python -m src.main "${args[@]}"
 
       - name: Upload results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: video-output
@@ -71,4 +71,4 @@ jobs:
             output/**/script.json
             output/**/fact_check.md
             output/**/manifest.json
-          if-no-files-found: error
+          if-no-files-found: warn
