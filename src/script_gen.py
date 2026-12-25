@@ -25,12 +25,26 @@ def load_template(name, prompts_dir=None):
         raise ScriptError("Prompt template not found: %s" % path)
 
 
-def build_prompt(cfg, fmt_name, topic, prompts_dir=None):
+GRAPHIC_RULES = {
+    "implied": ("Show violence, death or tragedy only by implication (shadows, silhouettes, "
+                "aftermath, symbols). No gore, no blood, no graphic injury."),
+    "allowed": ("Serious events may be shown directly, but never gratuitously. "
+                "No gore close-ups."),
+}
+
+
+def graphic_rule(cfg):
+    mode = str(cfg.get("graphic_content", "implied")).lower()
+    return GRAPHIC_RULES.get(mode, GRAPHIC_RULES["implied"])
+
+
+def build_prompt(cfg, fmt_name, topic, prompts_dir=None, word_target=None):
     fmt = get_format(cfg, fmt_name)
     template = load_template("script_%s.txt" % fmt_name, prompts_dir)
     style = "%s. %s" % (cfg["visual_style"], cfg["image_style_prompt"])
     return render_template(template, topic=topic, style=style,
-                           word_target=fmt["word_target"], tone=cfg["tone"])
+                           word_target=word_target or fmt["word_target"], tone=cfg["tone"],
+                           graphic_rule=graphic_rule(cfg))
 
 
 def parse_json_text(text):
@@ -84,8 +98,8 @@ def fact_check_markdown(data):
     return "\n".join(lines)
 
 
-def generate_script(cfg, fmt_name, topic, llm, run_dir, prompts_dir=None):
-    prompt = build_prompt(cfg, fmt_name, topic, prompts_dir)
+def generate_script(cfg, fmt_name, topic, llm, run_dir, prompts_dir=None, word_target=None):
+    prompt = build_prompt(cfg, fmt_name, topic, prompts_dir, word_target)
     data = validate_script(parse_json_text(llm.generate(prompt)))
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)

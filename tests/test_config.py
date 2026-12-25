@@ -6,7 +6,8 @@ from src.config import ConfigError, get_api_key, get_format, load_config
 def test_default_config_loads():
     cfg = load_config()
     assert cfg["formats"]["short"]["width"] == 1080
-    assert cfg["providers"] == {"llm": "openai", "tts": "edge", "image": "placeholder"}
+    assert (cfg["providers"]["llm"], cfg["providers"]["tts"], cfg["providers"]["image"]) == \
+        ("openai", "edge", "placeholder")
 
 
 def test_mock_forces_mock_providers():
