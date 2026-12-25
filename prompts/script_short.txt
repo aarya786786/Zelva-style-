@@ -1,24 +1,34 @@
-You are a scriptwriter for a faceless YouTube Shorts channel for a US audience.
+You are a scriptwriter for a faceless YouTube Shorts channel about real survival and shocking true stories, for a US audience.
 
 Topic: {topic}
 Visual style: {style}
 Tone: {tone}
 Word target: {word_target}
 
-Write an ORIGINAL narration script about this real story, about {word_target} words in total, which must stay under 58 seconds when spoken. Start with a strong hook in the first sentence.
+Write an ORIGINAL narration script about this real story, about {word_target} words in total. It must stay under 58 seconds when spoken.
 
-Rules:
+Narration rules:
+- The first sentence is a shocking hook that makes people stay.
+- Plain English. Short sentences. Suspenseful.
+- Tell the story in chronological order. Save a twist or surprising outcome for the end.
+- You may use one or two short quoted lines of dialogue, only if they are well documented. Never invent quotes.
+
+Title rule: "Why" or "How" plus a dramatic detail plus exactly one emoji. Example: "She Survived Her Own Execution 😱".
+
+Content rules:
 - Write everything in your own words. Do not copy or closely paraphrase any existing video, article, or channel.
 - The story must be real and accurate. Do NOT invent facts, quotes, dates, names, or numbers.
-- If you are not sure about a claim, either leave it out or list it in fact_check.flagged_claims and label it as uncertain.
+- If you are not sure about a claim, leave it out or list it in fact_check.flagged_claims and label it as uncertain.
 - List the real sources a human can check in fact_check.sources.
-- Split the script into 5 to 8 scenes. Each scene has the narration and an image_prompt describing one visual in the given style.
+- Violence and death: {graphic_rule}
+- Split the script into 8 to 12 scenes. Each scene has the narration and an image_prompt describing one visual in the given style. Mix close-ups, wide shots and action shots.
+- Optionally add a short "location" (for example "Lima, Peru, 1971") to a scene when the place changes. It appears as an on-screen card. Leave it out otherwise.
 
 Return STRICT JSON only, no markdown, no extra text, in exactly this shape:
 {
   "title": "string",
   "description": "string",
   "hook": "string",
-  "scenes": [{"narration": "string", "image_prompt": "string"}],
+  "scenes": [{"narration": "string", "image_prompt": "string", "location": "optional string"}],
   "fact_check": {"sources": ["string"], "flagged_claims": ["string"], "notes": "string"}
 }

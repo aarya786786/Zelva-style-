@@ -1,4 +1,4 @@
-"""CLI: python -m src.main --topic "..." --format short|long [--mock] [--out output]"""
+"""CLI: python -m src.main --topic "..." --format short [--mock] [--out output]"""
 import argparse
 import json
 import re
@@ -21,7 +21,7 @@ def slugify(text, limit=30):
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Automated story video pipeline")
     p.add_argument("--topic", required=True)
-    p.add_argument("--format", choices=["short", "long"], default="short")
+    p.add_argument("--format", choices=["short"], default="short")
     p.add_argument("--mock", action="store_true", help="use fake providers, no API keys needed")
     p.add_argument("--out", default="output", help="base output folder")
     p.add_argument("--captions", action="store_true",
